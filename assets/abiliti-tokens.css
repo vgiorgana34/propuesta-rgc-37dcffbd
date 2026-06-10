@@ -1,0 +1,148 @@
+/* ============================================================
+   Abiliti Design System — Color & Type Tokens
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root {
+  /* ---------- Brand Colors ---------- */
+  --abi-primary:        #332467;   /* Morado oscuro — headlines, primary buttons, brand surfaces */
+  --abi-primary-700:    #281C52;   /* Hover/press for primary */
+  --abi-primary-900:    #1A123A;   /* Deepest brand for ink-on-light text */
+  --abi-primary-300:    #6B5BA0;   /* Soft primary for borders, accents */
+  --abi-primary-100:    #DDD8EC;   /* Tinted bg, badges */
+
+  --abi-secondary:      #B34B7E;   /* Rosa — secondary buttons, highlights */
+  --abi-secondary-700:  #8E3863;   /* Hover */
+  --abi-secondary-100:  #F2D9E5;   /* Tints */
+
+  --abi-accent:         #EC1F34;   /* Rojo — CTAs urgentes, alertas, énfasis */
+  --abi-accent-700:     #C61627;
+  --abi-accent-100:     #FBD4D8;
+
+  --abi-bg:             #F3F2F9;   /* Gris lavanda — page background */
+  --abi-bg-elev:        #FFFFFF;   /* Cards / elevated surfaces */
+  --abi-bg-deep:        #E7E5F1;   /* Section dividers, alt rows */
+
+  /* Brand gradient (extracted from logo: red → magenta → violet) */
+  --abi-grad-brand:     linear-gradient(90deg, #EC1F34 0%, #B34B7E 50%, #332467 100%);
+  --abi-grad-brand-soft:linear-gradient(135deg, #FBD4D8 0%, #F2D9E5 50%, #DDD8EC 100%);
+
+  /* ---------- Neutral / Ink ---------- */
+  --abi-ink:            #1A123A;   /* Body text on light */
+  --abi-ink-soft:       #4A4366;   /* Secondary text */
+  --abi-ink-muted:      #7A7494;   /* Captions, helper text */
+  --abi-line:           #D9D5E5;   /* Borders, hairlines */
+  --abi-line-soft:      #E7E5F1;
+
+  /* ---------- Semantic foreground/background ---------- */
+  --fg-1: var(--abi-ink);
+  --fg-2: var(--abi-ink-soft);
+  --fg-3: var(--abi-ink-muted);
+  --fg-on-primary: #FFFFFF;
+  --fg-on-accent:  #FFFFFF;
+
+  --bg-1: var(--abi-bg);
+  --bg-2: var(--abi-bg-elev);
+  --bg-3: var(--abi-bg-deep);
+
+  /* ---------- Type families ---------- */
+  /* "Mudsdale-Barlow" is the brand display family. Open-source substitute: Barlow.
+     If/when the licensed font file is provided, drop into fonts/ and replace this var. */
+  --font-display: "Mudsdale", "Barlow", system-ui, sans-serif;
+  --font-body:    "Roboto", system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- Type scale (1.25 modular, anchored at 16px) ---------- */
+  --fs-display-1: clamp(48px, 6.5vw, 88px);
+  --fs-display-2: clamp(40px, 5vw, 64px);
+  --fs-h1: 48px;
+  --fs-h2: 36px;
+  --fs-h3: 28px;
+  --fs-h4: 22px;
+  --fs-h5: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-caption: 12px;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ---------- Radii ---------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* ---------- Shadows ---------- */
+  --sh-1: 0 1px 2px rgba(26, 18, 58, 0.06), 0 1px 1px rgba(26, 18, 58, 0.04);
+  --sh-2: 0 4px 12px rgba(26, 18, 58, 0.08), 0 2px 4px rgba(26, 18, 58, 0.04);
+  --sh-3: 0 12px 32px rgba(26, 18, 58, 0.12), 0 4px 8px rgba(26, 18, 58, 0.06);
+  --sh-brand: 0 12px 32px rgba(51, 36, 103, 0.28);
+  --sh-accent: 0 8px 24px rgba(236, 31, 52, 0.32);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 360ms;
+}
+
+/* ============================================================
+   Semantic element styles
+   ============================================================ */
+
+html, body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--fg-1);
+  background: var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--abi-primary);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); font-weight: 700; }
+h4 { font-size: var(--fs-h4); font-weight: 700; }
+h5 { font-size: var(--fs-h5); font-weight: 600; letter-spacing: 0; }
+
+.display-1 { font-family: var(--font-display); font-size: var(--fs-display-1); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; color: var(--abi-primary); }
+.display-2 { font-family: var(--font-display); font-size: var(--fs-display-2); font-weight: 800; line-height: 1; letter-spacing: -0.015em; color: var(--abi-primary); }
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--abi-accent);
+}
+
+p { margin: 0 0 1em; color: var(--fg-2); }
+.lead { font-size: 18px; line-height: 1.6; color: var(--fg-2); }
+small, .caption { font-size: var(--fs-caption); color: var(--fg-3); }
+code, pre { font-family: var(--font-mono); font-size: 0.95em; }
+
+a { color: var(--abi-secondary); text-decoration: none; }
+a:hover { color: var(--abi-secondary-700); text-decoration: underline; }
